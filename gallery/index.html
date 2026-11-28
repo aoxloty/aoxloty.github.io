@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=8">
+  <title>Gallery</title>
+
+  <meta name="viewport" content="width=1280">
+
+  <meta name="description" content="Official website of Aoxloty">
+  <meta name="author" content="Aoxloty">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aoxloty.id.vn/gallery">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aoxloty's Gallery">
+  <meta property="og:title" content="Aoxloty's Gallery">
+  <meta property="og:description" content="Welcome to my Gallery :)">
+  <meta property="og:url" content="https://aoxloty.id.vn/gallery">
+  <meta property="og:image" content="https://aoxloty.id.vn/image_910.png">
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aoxloty's Gallery">
+  <meta name="twitter:description" content="Welcome to my Gallery :)">
+  <meta name="twitter:image" content="https://aoxloty.id.vn/image_910.png">
+  <style>
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+      font-size: 23px;
+    }
+
+    .logo {
+      display: block;
+      max-width: 300px;
+      margin-bottom: 10px;
+      border: none;
+    }
+
+    a img {
+      border: none;
+    }
+
+    hr {
+      margin: 20px 0 40px;
+      border: 0;
+      border-top: 1px solid #cccccc;
+    }
+
+    h1 {
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      font-size: 36px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .page-title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .gallery-grid {
+      zoom: 1;
+      margin: 0 0 30px;
+    }
+
+    .gallery-grid:after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+
+    .gallery-item {
+      float: left;
+      width: 220px;
+      height: 280px;
+      margin: 0 20px 30px 0;
+      text-align: center;
+      zoom: 1;
+    }
+
+    .gallery-item a {
+      text-decoration: none;
+      color: #000000;
+    }
+
+    .gallery-item img {
+      display: block;
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border: 1px solid #000000;
+      margin-bottom: 8px;
+    }
+
+    .gallery-item .item-title {
+      font-weight: bold;
+      font-size: 18px;
+      line-height: 22px;
+      height: 44px;
+      overflow: hidden;
+      text-decoration: underline;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      font-weight: bold;
+      font-size: 28px;
+      text-decoration: underline;
+      color: #000000;
+      margin: 30px 0;
+    }
+
+    .rm {
+      display: block;
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: #000000;
+    }
+
+    .site-footer {
+      background-color: #b8960c;
+      color: #ffffff;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 14px;
+      padding: 20px 30px;
+      zoom: 1;
+      margin-top: 40px;
+    }
+
+    .site-footer:after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+
+    .footer-left {
+      float: left;
+      zoom: 1;
+    }
+
+    .footer-left a {
+      color: #ffffff;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .footer-right {
+      float: right;
+      text-align: right;
+      zoom: 1;
+    }
+
+    .footer-right a {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .footer-right a:hover {
+      text-decoration: underline;
+    }
+
+    .year-title {
+      font-weight: bold;
+      font-size: 36px;
+      margin: 30px 0 10px;
+      clear: both;
+      text-align: center;
+      text-decoration: underline;
+    }
+
+    .year-title a {
+      color: #000000;
+      text-decoration: underline;
+    }
+
+    .year-title a:hover {
+      color: black;
+    }
+
+    .year-nav {
+      text-align: center;
+      margin: 20px 0 30px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .year-nav a {
+      color: #000000;
+      text-decoration: underline;
+      margin: 0 8px;
+    }
+
+    .year-nav a:hover {
+      color: black;
+    }
+
+    .gallery-item .thumb-wrap {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .gallery-item.nsfw img {
+      filter: progid:DXImageTransform.Microsoft.Blur(pixelRadius='8');
+      -ms-filter: "progid:DXImageTransform.Microsoft.Blur(pixelRadius='8')";
+      filter: blur(8px);
+    }
+
+    .gallery-item img {
+      background-color: #e8e8e8;
+    }
+
+    .nsfw-badge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #000000;
+      background: rgba(0, 0, 0, 0.55);
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 15px;
+      display: block;
+      line-height: 220px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="/">
+    <img class="logo" src="/titlemain.png" alt="Yellow Axolotl logo">
+  </a>
+
+  <hr>
+
+  <div class="page-title">
+    <h1>Gallery (beta)</h1>
+  </div>
+  <a class="rm">(updating...)</a>
+  <a class="back-link" href="/">Back to Main page</a>
+  <div class="year-nav" id="yearNav"></div>
+
+  <div class="gallery-grid" id="galleryGrid"></div>
+
+  <div class="site-footer">
+    <div class="footer-left">
+      <a href="#top">Back to top</a><br>
+      Inspired by <a href="https://www.kinitopet.com/" target="_blank"><b>KinitoPET.com</b></a>.
+    </div>
+    <div class="footer-right">
+      &copy; 2026 <b>Aoxloty</b>.<br>
+      All artwork is created using <b>Photoshop, Paint, FireAlpaca, or Blender.</b>
+    </div>
+  </div>
+
+  <script type="text/javascript" src="/gallery/data.js"></script>
+  <script type="text/javascript">
+    function makeThumb(url) {
+      return 'https://wsrv.nl/?url=' + encodeURIComponent(url) + '&w=440&h=440&fit=cover&output=jpg&q=80';
+    }
+    function renderGallery() {
+      var html = "";
+      var lastYear = null;
+
+      for (var i = 0; i < galleryItems.length; i++) {
+        var item = galleryItems[i];
+
+        if (item.year !== lastYear) {
+          html += '<div class="year-title"><a id="year-' + item.year + '" href="#year-' + item.year + '">' + item.year + '</a></div>';
+          lastYear = item.year;
+        }
+        var nsfwClass = item.nsfw ? ' nsfw' : '';
+        var nsfwBadge = item.nsfw ? '<div class="nsfw-badge"><b>⚠️ ' + (item.warning || 'NSFW') + '<b></div>' : '';
+
+        html += '<div class="gallery-item' + nsfwClass + '">';
+        html += '<a href="/gallery/image.html?id=' + item.id + '">';
+        html += '<div class="thumb-wrap">';
+        html += '<img data-src="' + makeThumb(item.thumb) + '" alt="' + item.title + '">';
+        html += nsfwBadge;
+        html += '</div>';
+        html += '<div class="item-title">' + item.title + '</div>';
+        html += '</a>';
+        html += '</div>';
+      }
+      document.getElementById('galleryGrid').innerHTML = html;
+    }
+
+    function arrayIndexOf(arr, val) {
+      for (var i = 0; i < arr.length; i++) {
+        if (arr[i] === val) { return i; }
+      }
+      return -1;
+    }
+
+    function renderYearNav() {
+      var years = [];
+      for (var i = 0; i < galleryItems.length; i++) {
+        var y = galleryItems[i].year;
+        if (arrayIndexOf(years, y) === -1) {
+          years.push(y);
+        }
+      }
+
+      var html = "";
+      for (var i = 0; i < years.length; i++) {
+        html += '<a href="#year-' + years[i] + '">' + years[i] + '</a>';
+      }
+      document.getElementById('yearNav').innerHTML = html;
+    }
+
+    var supportsObjectFit = 'objectFit' in document.createElement('img').style;
+
+    function getViewportHeight() {
+      if (window.innerHeight) { return window.innerHeight; }
+      if (document.documentElement && document.documentElement.clientHeight) {
+        return document.documentElement.clientHeight;
+      }
+      return document.body.clientHeight;
+    }
+
+    function lazyLoadImages() {
+      var grid = document.getElementById('galleryGrid');
+      var imgs = grid.getElementsByTagName('img');
+      var viewportHeight = getViewportHeight();
+      var buffer = 300;
+
+      for (var i = 0; i < imgs.length; i++) {
+        var img = imgs[i];
+        var dataSrc = img.getAttribute('data-src');
+        if (!dataSrc) { continue; }
+
+        var rect = img.getBoundingClientRect();
+        if (rect.top < viewportHeight + buffer && rect.bottom > -buffer) {
+          img.src = dataSrc;
+          img.removeAttribute('data-src');
+          fitCoverImage(img);
+        }
+      }
+    }
+
+    var lazyLoadTimer = null;
+    function scheduleLazyLoad() {
+      if (lazyLoadTimer) { clearTimeout(lazyLoadTimer); }
+      lazyLoadTimer = setTimeout(lazyLoadImages, 100);
+    }
+
+    function addWindowEvent(eventName, handler) {
+      if (window.addEventListener) {
+        window.addEventListener(eventName, handler, false);
+      } else if (window.attachEvent) {
+        window.attachEvent('on' + eventName, handler);
+      }
+    }
+
+    addWindowEvent('scroll', scheduleLazyLoad);
+    addWindowEvent('resize', scheduleLazyLoad);
+
+
+    function fitCoverImage(imgEl) {
+      if (supportsObjectFit) { return; }
+
+      var boxSize = 220;
+      var probe = new Image();
+      probe.onload = function () {
+        var ratio = probe.width / probe.height;
+        imgEl.style.position = 'absolute';
+
+        if (ratio > 1) {
+          imgEl.style.height = boxSize + 'px';
+          imgEl.style.width = 'auto';
+          var scaledWidth = boxSize * ratio;
+          imgEl.style.left = '-' + Math.round((scaledWidth - boxSize) / 2) + 'px';
+          imgEl.style.top = '0';
+        } else {
+          imgEl.style.width = boxSize + 'px';
+          imgEl.style.height = 'auto';
+          var scaledHeight = boxSize / ratio;
+          imgEl.style.top = '-' + Math.round((scaledHeight - boxSize) / 2) + 'px';
+          imgEl.style.left = '0';
+        }
+      };
+      probe.src = imgEl.src;
+    }
+
+    function fitAllGalleryImages() {
+      var imgs = document.getElementById('galleryGrid').getElementsByTagName('img');
+      for (var i = 0; i < imgs.length; i++) {
+        fitCoverImage(imgs[i]);
+      }
+    }
+
+    renderYearNav();
+    renderGallery();
+    lazyLoadImages();
+    fitAllGalleryImages();
+
+    if (window.location.hash) {
+      var target = document.getElementById(window.location.hash.replace('#', ''));
+      if (target && target.scrollIntoView) {
+        target.scrollIntoView();
+      }
+    }
+
+
+
+  </script>
+
+</body>
+
+</html>

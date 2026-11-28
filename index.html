@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <meta charset="UTF-8">
+  <title>Aoxloty's Website</title>
+
+  <meta name="viewport" content="width=1280">
+
+  <meta name="description" content="Official website of Aoxloty">
+  <meta name="author" content="Aoxloty">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aoxloty.id.vn/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aoxloty's Website">
+  <meta property="og:title" content="Aoxloty's Website">
+  <meta property="og:description" content="Welcome to my Website :)">
+  <meta property="og:url" content="https://aoxloty.id.vn/">
+  <meta property="og:image" content="https://aoxloty.id.vn/image_910.png">
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aoxloty's Website">
+  <meta name="twitter:description" content="Welcome to my Website :)">
+  <meta name="twitter:image" content="https://aoxloty.id.vn/image_910.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+      font-size: 23px;
+    }
+
+    .logo {
+      display: block;
+      max-width: 300px;
+      margin-bottom: 10px;
+      border: none;
+    }
+
+    .tagline {
+      font-style: italic;
+      border-bottom: 2px solid #000;
+      display: inline-block;
+      zoom: 1;
+    }
+
+
+    a img {
+      border: none;
+    }
+
+    h1 {
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      font-size: 36px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    hr {
+      margin: 20px 0 40px;
+    }
+
+    .caption {
+      text-align: center;
+      font-style: italic;
+      margin-bottom: 40px;
+    }
+
+    .hero {
+      display: block;
+      margin: 0 auto;
+      width: 500px;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .content {
+      zoom: 1;
+      margin-bottom: 20px;
+    }
+
+    .content:after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+
+    .content .portrait {
+      width: 180px;
+    }
+
+    .content .portrait img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .content .portrait.right {
+      float: right;
+      margin-left: 30px;
+    }
+
+    .content .text.left-text {
+      zoom: 1;
+    }
+
+    .content .portrait.left {
+      float: left;
+      margin-right: 30px;
+    }
+
+    .content .text.right-text {
+      zoom: 1;
+    }
+
+    .social-title {
+      text-align: center;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .social-row {
+      text-align: center;
+      zoom: 1;
+    }
+
+    .social-row a {
+      display: inline-block;
+      zoom: 1;
+      margin: 0 15px;
+    }
+
+    .social-row img {
+      width: 60px;
+      height: 60px;
+      border: 0;
+      vertical-align: middle;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      font-size: 32px;
+      margin: 40px 0 30px;
+    }
+
+    .oc-content {
+      zoom: 1;
+      margin-bottom: 30px;
+    }
+
+    .oc-content:after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+
+    .oc-content .oc-image {
+      float: right;
+      width: 370px;
+      max-width: 100%;
+      margin-left: 30px;
+    }
+
+    .oc-content .oc-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 0;
+    }
+
+    .oc-content .oc-text {
+      zoom: 1;
+    }
+
+    .oc-content .oc-text a {
+      color: #000000;
+      text-decoration: underline;
+    }
+
+    .oc-content .oc-text a:visited {
+      color: #000000;
+    }
+
+    .oc-content .oc-text a:hover {
+      color: #000000;
+    }
+
+    .oc-content .oc-text h2 {
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      font-size: 30px;
+      margin: 0 0 20px;
+    }
+
+    .oc-content .oc-text p {
+      margin: 0 0 20px;
+      line-height: 1.5;
+    }
+
+    .cta-banner {
+      background-color: #d0021b;
+      color: #ffffff;
+      text-align: center;
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-size: 28px;
+      line-height: 0.5;
+      padding: 40px 20px;
+      margin: 0;
+    }
+
+    .cta-banner a {
+      color: #ffffff;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .cta-banner2 {
+      background-color: #F8F7F8;
+      color: #000000;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 1.4;
+      padding: 40px 20px;
+      margin: 0;
+    }
+
+    .cta-banner2 a {
+      color: #000000;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .cta-banner2 img {
+      width: 162.5px;
+      height: 60px;
+      border: 0;
+      vertical-align: middle;
+    }
+
+    .link-group {
+      text-align: center;
+      margin: 40px 0;
+      zoom: 1;
+    }
+
+    .link-group a {
+      display: inline-block;
+      zoom: 1;
+      width: 90px;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      font-size: 26px;
+      text-align: center;
+      vertical-align: top;
+      margin: 0 15px;
+      line-height: 1.3;
+    }
+
+    .link-partner {
+      color: #000000;
+      text-decoration: underline;
+    }
+
+    .link-gallery {
+      color: #000000;
+      text-decoration: underline;
+    }
+
+
+
+    .site-footer {
+      background-color: #b8960c;
+      color: #ffffff;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 14px;
+      padding: 20px 30px;
+      zoom: 1;
+    }
+
+    .site-footer:after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+
+    .footer-left {
+      float: left;
+      zoom: 1;
+    }
+
+    .footer-left a {
+      color: #ffffff;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .footer-left a:visited {
+      color: #ffffff;
+    }
+
+    .footer-icon {
+      display: inline-block;
+      zoom: 1;
+      width: 22px;
+      height: 22px;
+      line-height: 22px;
+      text-align: center;
+      border: 1px solid #ffffff;
+      border-radius: 50%;
+      margin-top: 8px;
+      font-style: italic;
+      font-weight: bold;
+    }
+
+    .footer-right {
+      float: right;
+      text-align: right;
+      zoom: 1;
+    }
+
+    .footer-right a {
+      color: #ffffff;
+    }
+
+    .footer-right a:visited {
+      color: #ffffff;
+    }
+
+    .footer-right input {
+      width: 30px;
+      text-align: center;
+    }
+  </style>
+
+</head>
+
+<body>
+  <a href="/">
+    <img class="logo" src="/titlemain.png" alt="Yellow Axolotl logo">
+  </a>
+
+  <hr>
+  <h1>Welcome!</h1>
+  <img class="hero" src="/whohere.png" alt="Aoxloty mspaint">
+
+  <div class="content">
+    <div class="portrait right">
+      <img src="/portrait.png" alt="yellow">
+    </div>
+    <div class="text left-text">
+      <p>Hi everyone! I'm Aoxloty, but everyone call me Yellow Axolotl (even though that is my OC name). I like drawing
+        and animating. I'm still learning them, so my skills are not that good.</p>
+      <p>I have been using Internet since 2015 :)</p>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="portrait left">
+      <img src="/vnyellow.png" alt="vn">
+    </div>
+    <div class="text right-text">
+      <p>I'm from Vietnam, a country in Southeast Asia!</p>
+      <p>I like to talk with international friends by using my average English skills, cuz it's fun! You can try to talk
+        to me in Vietnamese if you want.</p>
+    </div>
+  </div>
+
+  <div class="social-title">Contact &amp; Social media</div>
+
+  <div class="social-row">
+    <a href="mailto:work@aoxloty.id.vn">
+      <img src="/icons/email.png" alt="Email">
+    </a>
+    <a href="https://discord.com/users/639087320795971625" target="_blank">
+      <img src="/icons/discord.png" alt="Discord">
+    </a>
+    <a href="https://steamcommunity.com/id/aoxloty" target="_blank">
+      <img src="/icons/steam.png" alt="Steam">
+    </a>
+    <a href="https://www.youtube.com/@aoxloty" target="_blank">
+      <img src="/icons/youtube.png" alt="YouTube">
+    </a>
+    <a href="https://x.com/aoxloty" target="_blank">
+      <img src="/icons/x.png" alt="X">
+    </a>
+    <a href="https://toyhou.se/aoxloty" target="_blank">
+      <img src="/icons/toyhouse.png" alt="Toyhouse">
+    </a>
+    <a href="https://vgen.co/aoxloty/" target="_blank">
+      <img src="/icons/vgen.png" alt="VGen">
+    </a>
+  </div>
+  </div>
+  <br>
+
+
+  <div class="cta-banner" style="font-size: 34px;">
+    <a href="https://aoxloty.straw.page/" target="_blank">strawpage</a> to send your message and your drawing!
+  </div>
+
+
+  <div class="section-title">Others</div>
+
+  <div class="oc-content">
+    <div class="oc-image">
+      <img src="/artfightlol.png" alt="My OCs">
+    </div>
+    <div class="oc-text">
+      <h2>How many OCs that I have?</h2>
+      <p>I'm not really sure, maybe 6 or 7, but officially, I have six of them, as you can see in the picture.</p>
+      <p>One of them was gone while I was transferring all my files from the old computer to a new one. I forgot it
+        somewhere, but now the old computer has been sold to a computer shop for only $5.</p>
+    </div>
+  </div>
+
+  <div class="oc-content">
+    <div class="oc-image">
+      <img src="/image_910.png" alt="Yellow Axolotl (F)">
+    </div>
+    <div class="oc-text">
+      <h2>Which OC is my favorite?</h2>
+      <p>My favorite OC is Yellow Axolotl (F), a female version of original Yellow Axolotl (M).</p>
+      <p>You may ask: "Why are you more like Yellow Axolotl (F)? Isn't Yellow Axolotl (M) your mascot?"</p>
+      <p>Cuz from now, Yellow Axolotl (F) will be my mascot, no more Yellow Axolotl (M) ;)</p>
+      <p>Looks at her <a href="https://toyhou.se/35105586.yellow-axolotl-female" target="_blank"><b>information and
+            artworks</b></a>!</p>
+    </div>
+  </div>
+
+
+  <div class="oc-content">
+    <div class="oc-image">
+      <img src="/bmac.png" alt="Support me on BuyMeACoffee!">
+    </div>
+    <div class="oc-text">
+      <h2>How can you support me?</h2>
+      <p>To be honest, I only need you to keep interacting with me, that's enough! But if you still want to support me,
+        then I have <a href="https://buymeacoffee.com/aoxloty"><u><b>BuyMeACoffee</b></u></a>!</p>
+      <p>For PayPal or local bank account, please contact me instead.</p>
+    </div>
+  </div>
+
+  <div class="link-group">
+    <a href="/partner" class="link-partner">Partner</a><a href="/gallery" class="link-gallery">Gallery</a><a
+      href="/work" class="link-gallery">Video</a><a href="/all-usernames" class="link-partner">Usernames</a>
+  </div>
+
+
+
+
+
+
+
+
+  <div class="site-footer">
+    <div class="footer-left">
+      <a href="#top">Back to top</a><br>
+      Inspired by <a href="https://www.kinitopet.com/" target="_blank"><b>KinitoPET.com</b></a>.
+    </div>
+    <div class="footer-right">
+      &copy; 2026 <b>Aoxloty</b>.<br>
+      All artwork is created using <b>Photoshop, Paint, FireAlpaca, or Blender.</b>
+    </div>
+  </div>
+
+
+
+</body>
+
+
+</html>

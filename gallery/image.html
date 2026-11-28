@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=8">
+    <title>Artwork Detail</title>
+
+    <meta name="viewport" content="width=1280">
+
+    <meta name="description" content="Ảrt detail - Aoxloty's Gallery">
+    <meta name="author" content="Aoxloty">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://aoxloty.id.vn/gallery/image.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Art detail - Aoxloty's Gallery">
+    <meta property="og:title" content="Art detail - Aoxloty's Gallery">
+    <meta property="og:description" content="Art detail">
+    <meta property="og:url" content="https://aoxloty.id.vn/gallery/image.html">
+    <meta property="og:image" content="https://aoxloty.id.vn/image_910.png">
+
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Art detail - Aoxloty's Gallery">
+    <meta name="twitter:description" content="Art detail">
+    <meta name="twitter:image" content="https://aoxloty.id.vn/image_910.png">
+    <style>
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            font-size: 23px;
+            text-align: center;
+        }
+
+        .logo {
+            display: block;
+            max-width: 300px;
+            margin-bottom: 10px;
+            border: none;
+            text-align: left;
+        }
+
+        a img {
+            border: none;
+        }
+
+        hr {
+            margin: 20px 0 40px;
+            border: 0;
+            border-top: 1px solid #cccccc;
+        }
+
+        .detail-container {
+            margin-bottom: 40px;
+        }
+
+        .detail-image-box {
+            margin-bottom: 25px;
+        }
+
+        .detail-image-box img {
+            max-width: 500px;
+            max-height: 550px;
+            border: 1px solid #000000;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .detail-info {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .detail-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: black;
+            margin-bottom: 12px;
+        }
+
+        .detail-date {
+            font-size: 18px;
+            color: #555555;
+            margin-bottom: 15px;
+        }
+
+        .detail-desc {
+            font-size: 20px;
+            line-height: 1.4;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            font-weight: bold;
+            font-size: 26px;
+            text-decoration: underline;
+            color: #000000;
+            margin: 30px 0;
+            cursor: pointer;
+        }
+
+        .site-footer {
+            background-color: #b8960c;
+            color: #ffffff;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 14px;
+            padding: 20px 30px;
+            zoom: 1;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .site-footer:after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+
+        .footer-left {
+            float: left;
+            zoom: 1;
+        }
+
+        .footer-left a {
+            color: #ffffff;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .footer-right {
+            float: right;
+            text-align: right;
+            zoom: 1;
+        }
+
+        .footer-right a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .footer-right a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div style="text-align: left;">
+        <a href="/">
+            <img class="logo" src="/titlemain.png" alt="Yellow Axolotl logo">
+        </a>
+    </div>
+
+    <hr>
+
+    <div class="detail-container" id="detailContainer"></div>
+    <a class="back-link" onclick="copyLink()" href="javascript:void(0);">Share</a>
+
+    <a class="back-link" href="javascript:history.back();">Back to Gallery</a>
+
+    <div class="site-footer">
+        <div class="footer-left">
+            <a href="#top">Back to top</a><br>
+            Inspired by <a href="https://www.kinitopet.com/" target="_blank"><b>KinitoPET.com</b></a>.
+        </div>
+        <div class="footer-right">
+            &copy; 2026 <b>Aoxloty</b>.<br>
+            All artwork is created using <b>Photoshop, Paint, FireAlpaca, or Blender.</b>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="/gallery/data.js"></script>
+    <script type="text/javascript">
+        function getQueryVariable(variable) {
+            var query = window.location.search;
+            if (!query) return null;
+
+            if (query.charAt(0) === '?') {
+                query = query.substring(1);
+            }
+
+            var vars = query.split("&");
+            for (var i = 0; i < vars.length; i++) {
+                var pair = vars[i].split("=");
+                if (pair.length >= 2) {
+                    var key = decodeURIComponent(pair[0]);
+                    if (key === variable) {
+                        var val = pair[1].replace(/\+/g, "%20");
+                        return decodeURIComponent(val);
+                    }
+                }
+            }
+            return null;
+        }
+
+        function findItemById(id) {
+            if (!id) return null;
+            var targetId = String(id);
+            for (var i = 0; i < galleryItems.length; i++) {
+                if (String(galleryItems[i].id) === targetId) {
+                    return galleryItems[i];
+                }
+            }
+            return null;
+        }
+
+        function renderDetail() {
+            var id = getQueryVariable("id");
+            var container = document.getElementById("detailContainer");
+
+            var item = findItemById(id);
+
+            if (!item) {
+                container.innerHTML = '<div style="text-align: center; padding: 40px;">Artwork does not exist or the link is invalid.</div>';
+                return;
+            }
+
+            var html = '';
+
+            html += '<div class="detail-image-box">';
+            html += '<img src="' + item.full + '" alt="' + item.title + '">';
+            html += '</div>';
+
+            html += '<div class="detail-info">';
+            html += '<div class="detail-title">' + item.title + '</div>';
+            html += '<div class="detail-date">' + item.date + '</div>';
+            html += '<div class="detail-desc">' + item.desc + '</div>';
+            html += '</div>';
+
+            container.innerHTML = html;
+        }
+        function copyLink() {
+            var currentUrl = window.location.href;
+
+            navigator.clipboard.writeText(currentUrl).then(function () {
+                alert("Copy link successfully!\n" + currentUrl);
+            }).catch(function (err) {
+                console.error('Error: ', err);
+                alert("Cannot copy link, please try again.");
+            });
+        }
+
+
+        renderDetail();
+    </script>
+</body>
+
+</html>
