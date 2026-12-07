@@ -1,0 +1,170 @@
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #eef3f7;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            font-size: 12px;
+            color: #333333;
+            line-height: 1.5;
+        }
+
+        #header {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(to bottom, #f3fca9 0%, #968b2c 100%);
+            padding: 25px 30px;
+            border-bottom: 1px solid #7e6f2b;
+            position: relative;
+        }
+
+        #header h1 {
+            font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+            font-size: 30px;
+            color: #ffffff;
+            text-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+        }
+
+        #header p.tagline {
+            color: #e6f3ff;
+            font-size: 17px;
+            margin-top: 0.1px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+        }
+
+        .header-right {
+            position: absolute;
+            top: 50px;
+            right: 30px;
+            color: #e6f3ff;
+            font-size: 15px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+        }
+
+        #header a {
+            color: #e6f3ff;
+            text-decoration: underscore;
+        }
+
+        #wrapper {
+            width: 960px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border: 1px solid #9eb1c2;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+            overflow: hidden;
+        }
+
+        #navbar {
+            background: linear-gradient(to bottom, #f2de6d 0%, #d6c84b 50%, #dbbc2f 51%, #ded11e 100%);
+            border-top: 1px solid #faf2a6;
+            border-bottom: 1px solid #9e9014;
+            height: 38px;
+            padding: 0 15px;
+        }
+
+        #navbar ul {
+            list-style: none;
+        }
+
+        #navbar ul li {
+            float: left;
+            border-right: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        #navbar ul li a {
+            display: block;
+            line-height: 36px;
+            padding: 0 18px;
+            color: #e9e9e9;
+            font-weight: bold;
+            font-size: 15px;
+            text-shadow: 1px 2.5px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        #navbar ul li a:hover,
+        #navbar ul li a.active {
+            background: linear-gradient(to bottom, #d9c44a 0%, #c7b72c 50%, #b0a61b 51%, #8c8413 100%);
+            text-decoration: none;
+            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.35);
+        }
+
+        #main-body {
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        #content {
+            float: left;
+            width: 630px;
+        }
+
+        #sidebar {
+            float: right;
+            width: 270px;
+        }
+
+        .post {
+            margin-bottom: 22px;
+            background: #fcfdfe;
+            padding: 15px;
+        }
+
+        .post h2 {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            font-size: 18px;
+            color: #1b5ab0;
+            margin-bottom: 4px;
+        }
+
+        .post-meta {
+            font-size: 11px;
+            color: #777777;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e1e8ed;
+        }
+
+        .post p {
+            margin-bottom: 10px;
+        }
+
+        .widget {
+            border: 1px solid #b8c7d4;
+            border-radius: 6px;
+            margin-bottom: 18px;
+            background-color: #f7fafc;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+
+        .widget-header {
+            background: linear-gradient(to bottom, #f2f6f9 0%, #dce6ef 50%, #cddbe8 51%, #dae5f0 100%);
+            border-bottom: 1px solid #b8c7d4;
+            border-radius: 5px 5px 0 0;
+            padding: 7px 12px;
+            font-weight: bold;
+            color: #24486b;
+            text-shadow: 0 1px 0 #ffffff;
+        }
+
+        .widget-body {
+            padding: 12px;
+        }
+
+        .widget-body ul {
+            list-style: square inside;
+            color: #4682b4;
+        }
+
+        .widget-body ul li {
+            padding: 3px 0;
+            border-bottom: 1px dotted #d5dfe6;
+        }
+
+        .widget-body ul li:last-child {
+            border-bottom: none;
+        }
