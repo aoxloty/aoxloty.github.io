@@ -527,3 +527,192 @@
             background: linear-gradient(to bottom, #ffaa00 0%, #ffbb00 100%);
             box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
         }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .year-heading {
+            grid-column: 1 / -1;
+            margin: 8px 0 0;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #b8c7d4;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            font-size: 16px;
+            color: #1b5ab0;
+            scroll-margin-top: 10px;
+        }
+
+        .gallery-item {
+            background: #f7fafc;
+            border: 1px solid #b8c7d4;
+            border-radius: 4px;
+            padding: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+
+        .gallery-item a {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .thumb-wrap {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background: #dde7f0;
+            border: 1px solid #b8c7d4;
+        }
+
+        .thumb-wrap img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-title {
+            padding: 6px 4px 2px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            font-weight: bold;
+            color: #1b5ab0;
+        }
+
+        .gallery-item:hover .item-title {
+            text-decoration: underline;
+        }
+
+        .gallery-item.has-warning img {
+            filter: blur(10px);
+        }
+
+        .warning-badge {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.55);
+        }
+
+        .year-nav {
+            list-style: none;
+        }
+
+        .year-nav a {
+            color: #4682b4;
+            text-decoration: none;
+        }
+
+        .year-nav a:hover {
+            text-decoration: underline;
+        }
+
+        .detail-image-box {
+            text-align: center;
+            padding: 12px;
+            margin-bottom: 14px;
+            background: #f7fafc;
+            border: 1px solid #b8c7d4;
+            border-radius: 4px;
+        }
+
+        .detail-image-box img {
+            display: inline-block;
+            max-width: 100%;
+            max-height: 540px;
+            padding: 3px;
+            background: #ffffff;
+            border: 1px solid #b8c7d4;
+        }
+
+        .detail-title {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            font-size: 20px;
+            font-weight: bold;
+            color: #1b5ab0;
+        }
+
+        .detail-date {
+            font-size: 11px;
+            color: #777777;
+            margin: 2px 0 10px;
+        }
+
+        .detail-desc {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .detail-actions {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid #e1e8ed;
+            text-align: center;
+        }
+
+        .detail-actions .btn-glossy {
+            margin: 0 4px;
+        }
+
+        button.btn-glossy {
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .not-found {
+            padding: 30px 10px;
+            text-align: center;
+            color: #777777;
+        }
+
+        .thumb-wrap {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background: #dde7f0;
+            border: 1px solid #b8c7d4;
+        }
+
+        .nsfw-badge {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.55);
+        }
+
+        .detail-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .detail-actions-center {
+            flex: 1 1 auto;
+            text-align: center;
+        }
+
+        .btn-glossy.disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
