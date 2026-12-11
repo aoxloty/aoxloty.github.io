@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artwork Detail - Aoxloty's Gallery</title>
+  <meta name="description" content="Art detail - Aoxloty's Gallery">
+  <meta name="author" content="Aoxloty">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aoxloty.id.vn/old/gallery/image.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aoxloty's Website">
+  <meta property="og:title" content="Art detail - Aoxloty's Gallery">
+  <meta property="og:description" content="Art detail">
+  <meta property="og:url" content="https://aoxloty.id.vn/old/gallery/image.html">
+  <meta property="og:image" content="https://aoxloty.id.vn/image_910.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Art detail - Aoxloty's Gallery">
+  <meta name="twitter:description" content="Art detail">
+  <meta name="twitter:image" content="https://aoxloty.id.vn/image_910.png">
+
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <div id="wrapper">
+    <div id="header">
+      <h1>Aoxloty's Website</h1>
+      <p class="tagline">A place about me - Still in Beta!</p>
+    </div>
+
+    <div id="navbar">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/gallery/" class="active">Gallery</a></li>
+        <li><a href="/links/">Links</a></li>
+        <li><a href="/support/">Buy Me a Coffee</a></li>
+      </ul>
+    </div>
+
+    <div id="main-body">
+      <div id="content">
+        <div class="post">
+          <div id="detailContainer"></div>
+
+          <div class="detail-actions">
+            <span id="newerSlot"></span>
+            <div class="detail-actions-center">
+              <button type="button" class="btn-glossy" id="shareBtn">Share</button>
+              <a class="btn-glossy" href="/gallery/">Back to Gallery</a>
+            </div>
+            <span id="olderSlot"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="sidebar">
+        <div class="widget">
+          <div class="widget-header">Navigation</div>
+          <div class="widget-body">
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/gallery/">Gallery</a></li>
+              <li><a href="/links/">Links</a></li>
+              <li><a href="/support/">Buy Me a Coffee</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-bar">
+        <a href="#wrapper" class="wrapper-top">&uarr; Back to top</a>
+      </div>
+    </div>
+
+    <div id="footer">
+      <p>&copy; 2026 Aoxloty.</p>
+    </div>
+  </div>
+
+  <script type="text/javascript" src="/gallery/data.js"></script>
+  <script type="text/javascript">
+    function escapeHtml(text) {
+      return String(text == null ? '' : text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getVisibleItems() {
+      var list = [];
+      for (var i = 0; i < galleryItems.length; i++) {
+        if (galleryItems[i].full) {
+          list.push(galleryItems[i]);
+        }
+      }
+      return list;
+    }
+
+    function findItemById(id) {
+      if (!id) { return null; }
+      for (var i = 0; i < galleryItems.length; i++) {
+        if (String(galleryItems[i].id) === String(id)) {
+          return galleryItems[i];
+        }
+      }
+      return null;
+    }
+
+    function navLink(target, label) {
+      if (!target) {
+        return '<span class="btn-glossy disabled">' + label + '</span>';
+      }
+      return '<a class="btn-glossy" href="image.html?id=' + encodeURIComponent(target.id) + '">' + label + '</a>';
+    }
+
+    function renderDetail() {
+      var id = new URLSearchParams(window.location.search).get('id');
+      var container = document.getElementById('detailContainer');
+      var item = findItemById(id);
+
+      if (!item || !item.full) {
+        container.innerHTML = '<div class="not-found">Artwork does not exist or the link is invalid.</div>';
+        document.querySelector('.detail-actions').style.display = 'none';
+        return;
+      }
+
+      var list = getVisibleItems();
+      var index = -1;
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === item.id) { index = i; break; }
+      }
+
+      var newer = index > 0 ? list[index - 1] : null;
+      var older = (index >= 0 && index < list.length - 1) ? list[index + 1] : null;
+
+      document.title = item.title + ' - Aoxloty\'s Gallery';
+
+      container.innerHTML =
+        '<div class="detail-image-box">' +
+        '<img src="' + escapeHtml(item.full) + '" alt="' + escapeHtml(item.title) + '">' +
+        '</div>' +
+        '<div class="detail-title">' + escapeHtml(item.title) + '</div>' +
+        '<div class="detail-date">' + escapeHtml(item.date) + '</div>' +
+        '<div class="detail-desc">' + (item.desc || '') + '</div>';
+
+      document.getElementById('newerSlot').innerHTML = navLink(newer, '&laquo; Newer');
+      document.getElementById('olderSlot').innerHTML = navLink(older, 'Older &raquo;');
+    }
+
+    function copyLink() {
+      var button = document.getElementById('shareBtn');
+      var currentUrl = window.location.href;
+
+      navigator.clipboard.writeText(currentUrl).then(function () {
+        button.textContent = 'Link copied!';
+      }).catch(function () {
+        button.textContent = 'Copy failed';
+      }).finally(function () {
+        setTimeout(function () { button.textContent = 'Share'; }, 2000);
+      });
+    }
+
+    function isTypingTarget(el) {
+      if (!el) { return false; }
+      var tag = el.tagName;
+      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+    }
+
+    function handleArrowKeys(event) {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) { return; }
+      if (isTypingTarget(event.target)) { return; }
+
+      var link = null;
+      if (event.key === 'ArrowLeft') {
+        link = document.querySelector('#newerSlot a');
+      } else if (event.key === 'ArrowRight') {
+        link = document.querySelector('#olderSlot a');
+      }
+
+      if (link) {
+        event.preventDefault();
+        window.location.href = link.href;
+      }
+    }
+
+    document.getElementById('shareBtn').addEventListener('click', copyLink);
+    document.addEventListener('keydown', handleArrowKeys);
+    renderDetail();
+  </script>
+</body>
+
+</html>

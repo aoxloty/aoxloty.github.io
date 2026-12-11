@@ -2,64 +2,162 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <title>Aoxloty's Website - Beta
-    </title>
-    <meta name="description" content="Official website of Aoxloty">
-    <meta name="author" content="Aoxloty">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://aoxloty.id.vn/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery - Aoxloty's Website</title>
+  <meta name="description" content="Gallery of Aoxloty's artwork">
+  <meta name="author" content="Aoxloty">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aoxloty.id.vn/old/gallery">
 
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Aoxloty's Website">
-    <meta property="og:title" content="Aoxloty's Website">
-    <meta property="og:description" content="Welcome to my Website :)">
-    <meta property="og:url" content="https://aoxloty.id.vn/">
-    <meta property="og:image" content="https://aoxloty.id.vn/image_910.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aoxloty's Website">
+  <meta property="og:title" content="Aoxloty's Gallery">
+  <meta property="og:description" content="Welcome to my Gallery :)">
+  <meta property="og:url" content="https://aoxloty.id.vn/gallery">
+  <meta property="og:image" content="https://aoxloty.id.vn/image_910.png">
 
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aoxloty's Gallery">
+  <meta name="twitter:description" content="Welcome to my Gallery :)">
+  <meta name="twitter:image" content="https://aoxloty.id.vn/image_910.png">
 
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Aoxloty's Website">
-    <meta name="twitter:description" content="Welcome to my Website :)">
-    <meta name="twitter:image" content="https://aoxloty.id.vn/image_910.png">
-    <link rel="stylesheet" href="../style.css">
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
-    <div id="wrapper">
-        <div id="header">
-
-            <h1>Aoxloty's Website</h1>
-            <p class="tagline">A place about me - Still in Beta!</p>
-        </div>
-
-        <div id="navbar">
-            <ul>
-                <li><a href="../">Home</a></li>
-                <li><a href="#" class="active">Gallery</a></li>
-                <li><a href="../links/">Links</a></li>
-                <li><a href="../support/">Buy Me a Coffee</a></li>
-            </ul>
-
-        </div>
-        <div id="main-body" class="no-sidebar">
-            <div id="content">
-                <p style="text-align: center; font-size: 28px;">Work in progress...</p>
-                <hr class="divider">
-                <div style="text-align: center;">
-                    <a href="/old/gallery/" class="btn-glossy">View Old Gallery</a>
-                </div>
-
-            </div>
-        </div>
-        <div id="footer">
-            <p>&copy; 2026 Aoxloty.</a>
-            </p>
-
-        </div>
+  <div id="wrapper">
+    <div id="header">
+      <h1>Aoxloty's Website</h1>
+      <p class="tagline">A place about me - Still in Beta!</p>
     </div>
 
+    <div id="navbar">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="#" class="active">Gallery</a></li>
+        <li><a href="/links/">Links</a></li>
+        <li><a href="/support/">Buy Me a Coffee</a></li>
+      </ul>
+    </div>
 
+    <div id="main-body">
+      <div id="content">
+        <div class="post" id="gallery">
+          <h2>Gallery</h2>
+          <div class="post-meta">Updated on December 11, 2026 by <strong>Aoxloty</strong></div>
+
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+      </div>
+
+      <div id="sidebar">
+        <div class="widget">
+          <div class="widget-header">Years</div>
+          <div class="widget-body">
+            <ul class="year-nav" id="yearNav"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-bar">
+        <a href="#wrapper" class="wrapper-top">&uarr; Back to top</a>
+      </div>
+    </div>
+
+    <div id="footer">
+      <p>&copy; 2026 Aoxloty.</p>
+    </div>
+  </div>
+
+  <script type="text/javascript" src="/gallery/data.js"></script>
+  <script type="text/javascript">
+    function escapeHtml(text) {
+      return String(text == null ? '' : text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function makeThumb(url) {
+      return 'https://wsrv.nl/?url=' + encodeURIComponent(url) + '&w=440&h=440&fit=cover&output=jpg&q=80';
+    }
+
+    function getVisibleItems() {
+      var list = [];
+      for (var i = 0; i < galleryItems.length; i++) {
+        if (galleryItems[i].thumb) {
+          list.push(galleryItems[i]);
+        }
+      }
+      return list;
+    }
+
+    function renderGallery() {
+      var html = '';
+      var lastYear = null;
+      var items = getVisibleItems();
+
+      for (var i = 0; i < items.length; i++) {
+        var item = items[i];
+
+        if (item.year !== lastYear) {
+          html += '<h3 class="year-heading" id="year-' + escapeHtml(item.year) + '">' + escapeHtml(item.year) + '</h3>';
+          lastYear = item.year;
+        }
+
+        var warningClass = item.warning ? ' has-warning' : '';
+        var warningBadge = item.warning
+          ? '<div class="nsfw-badge">⚠️ ' + escapeHtml(item.warning) + '</div>'
+          : '';
+
+        html += '<div class="gallery-item' + warningClass + '">';
+        html += '<a href="/gallery/image.html?id=' + encodeURIComponent(item.id) + '">';
+        html += '<div class="thumb-wrap">';
+        html += '<img src="' + makeThumb(item.thumb) + '" alt="' + escapeHtml(item.title) + '" loading="lazy">';
+        html += warningBadge;
+        html += '</div>';
+        html += '<div class="item-title">' + escapeHtml(item.title) + '</div>';
+        html += '</a>';
+        html += '</div>';
+      }
+
+      document.getElementById('galleryGrid').innerHTML = html;
+    }
+
+    function renderYearNav() {
+      var years = [];
+      var seen = {};
+      var items = getVisibleItems();
+
+      for (var i = 0; i < items.length; i++) {
+        var y = items[i].year;
+        if (!seen[y]) {
+          seen[y] = true;
+          years.push(y);
+        }
+      }
+
+      var html = '';
+      for (var j = 0; j < years.length; j++) {
+        html += '<li><a href="#year-' + escapeHtml(years[j]) + '">' + escapeHtml(years[j]) + '</a></li>';
+      }
+      document.getElementById('yearNav').innerHTML = html;
+    }
+
+    renderYearNav();
+    renderGallery();
+
+    if (window.location.hash) {
+      var target = document.getElementById(window.location.hash.replace('#', ''));
+      if (target) {
+        target.scrollIntoView();
+      }
+    }
+  </script>
 </body>
 
 </html>
