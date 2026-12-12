@@ -52,7 +52,7 @@
             <span id="newerSlot"></span>
             <div class="detail-actions-center">
               <button type="button" class="btn-glossy" id="shareBtn">Share</button>
-              <a class="btn-glossy" href="javascript:history.back()">Back to Gallery</a>
+              <a class="btn-glossy" href="/gallery/">Back to Gallery</a>
             </div>
             <span id="olderSlot"></span>
           </div>
@@ -159,7 +159,7 @@
       var currentUrl = window.location.href;
 
       navigator.clipboard.writeText(currentUrl).then(function () {
-        button.textContent = 'Link copied!';
+        button.textContent = 'Copied!';
       }).catch(function () {
         button.textContent = 'Copy failed';
       }).finally(function () {

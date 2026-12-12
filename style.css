@@ -960,3 +960,16 @@ img {
         text-align: center;
     }
 }
+
+#shareBtn {
+    min-width: 96px;
+    white-space: nowrap;
+}
+
+.detail-actions-center {
+    white-space: nowrap;
+}
+
+.detail-actions-center .btn-glossy {
+    white-space: nowrap;
+}
