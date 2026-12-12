@@ -52,7 +52,7 @@
             <span id="newerSlot"></span>
             <div class="detail-actions-center">
               <button type="button" class="btn-glossy" id="shareBtn">Share</button>
-              <a class="btn-glossy" href="/gallery/">Back to Gallery</a>
+              <a class="btn-glossy" href="javascript:history.back()">Back to Gallery</a>
             </div>
             <span id="olderSlot"></span>
           </div>
@@ -113,11 +113,11 @@
       return null;
     }
 
-    function navLink(target, label) {
+    function navLink(target, label, title) {
       if (!target) {
-        return '<span class="btn-glossy disabled">' + label + '</span>';
+        return '<span class="btn-glossy disabled" title="' + title + '">' + label + '</span>';
       }
-      return '<a class="btn-glossy" href="image.html?id=' + encodeURIComponent(target.id) + '">' + label + '</a>';
+      return '<a class="btn-glossy" title="' + title + '" aria-label="' + title + '" href="image.html?id=' + encodeURIComponent(target.id) + '">' + label + '</a>';
     }
 
     function renderDetail() {
@@ -150,8 +150,8 @@
         '<div class="detail-date">' + escapeHtml(item.date) + '</div>' +
         '<div class="detail-desc">' + (item.desc || '') + '</div>';
 
-      document.getElementById('newerSlot').innerHTML = navLink(newer, '&laquo; Newer');
-      document.getElementById('olderSlot').innerHTML = navLink(older, 'Older &raquo;');
+      document.getElementById('newerSlot').innerHTML = navLink(newer, '&lt;', 'Newer');
+      document.getElementById('olderSlot').innerHTML = navLink(older, '&gt;', 'Older');
     }
 
     function copyLink() {
