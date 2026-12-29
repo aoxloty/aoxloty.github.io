@@ -13,6 +13,26 @@ var galleryItems = [
     },
 
     {
+        id: "yellow-on-bed",
+        title: "Yellow got on the bed",
+        thumb: "https://cdn.imgchest.com/files/d01a9ab96108.jpg",
+        full: "https://cdn.imgchest.com/files/d01a9ab96108.jpg",
+        date: "December 23, 2026",
+        desc: "Back to draw on paper ig",
+        year: 2026,
+    },
+
+    {
+        id: "ibis-paint-2",
+        title: "Anything wrong?",
+        thumb: "https://cdn.imgchest.com/files/b8d8a6044aa0.png",
+        full: "https://cdn.imgchest.com/files/b8d8a6044aa0.png",
+        date: "December 19, 2026",
+        desc: "So I have no drawing pad or PC so I can only draw with my finger :D",
+        year: 2026,
+    },
+
+    {
         id: "yellow-portal2",
         title: "What if Yellow were in Aperture Laboratories? Not in Mono Lab?",
         thumb: "https://cdn.imgchest.com/files/c8c8cb669eb6.png",
