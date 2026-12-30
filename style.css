@@ -762,6 +762,19 @@ img {
     #navbar {
         height: auto;
         padding: 0;
+        flex-direction: column;
+        align-items: stretch;
+        height: auto;
+        padding: 0;
+    }
+
+    #navbar ul {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    #navbar ul.nav-right {
+        justify-content: flex-end;
     }
 
     #navbar ul {
@@ -972,4 +985,20 @@ img {
 
 .detail-actions-center .btn-glossy {
     white-space: nowrap;
+}
+
+#navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#navbar ul {
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+#navbar ul.nav-right li {
+    border-right: none;
 }
