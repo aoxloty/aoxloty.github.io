@@ -136,7 +136,7 @@ body {
 
 .post {
     margin-bottom: 22px;
-    background: linear-gradient(to bottom, rgba(253, 255, 225, 0.9) 0%, rgba(235, 222, 150, 0.75) 100%);
+    background: rgba(255, 255, 255, 0.459);
     padding: 15px;
     border-radius: 10px;
     border: 1px solid rgba(255, 255, 255, 0.6);
