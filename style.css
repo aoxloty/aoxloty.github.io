@@ -400,6 +400,7 @@ hr.divider {
     padding: 3px;
     background-color: #ffffff;
     border: 1px solid #b8c7d4;
+    border-radius: 4px;
 }
 
 .post-img-left {
@@ -410,6 +411,7 @@ hr.divider {
     padding: 3px;
     background-color: #ffffff;
     border: 1px solid #b8c7d4;
+    border-radius: 4px;
 }
 
 .post-img-wide {
@@ -420,6 +422,7 @@ hr.divider {
     padding: 3px;
     background-color: #ffffff;
     border: 1px solid #b8c7d4;
+    border-radius: 4px;
 }
 
 .post-note {
